@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Message for the Year</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f4f6fa; color: #1a1f2b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 640px; width: 100%; background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); box-sizing: border-box; }
+  h1 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #1e40af; margin: 0 0 12px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #4b5563; margin: 28px 0 8px; }
+  p { font-size: 18px; line-height: 1.55; margin: 0; }
+  .day { border-left: 4px solid #1e40af; padding-left: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  button { font-size: 16px; padding: 12px 20px; border: 0; border-radius: 10px; background: #1e40af; color: #ffffff; cursor: pointer; }
+  button.secondary { background: #e5e7eb; color: #1a1f2b; }
+  button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  #qr { display: none; margin-top: 24px; text-align: center; }
+  #qr img { width: 240px; height: 240px; }
+  #qr p { font-size: 14px; color: #4b5563; word-break: break-all; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your message for the year</h1>
+  <p id="year"></p>
+
+  <h2>Your message for the day</h2>
+  <p id="day" class="day"></p>
+
+  <div class="actions">
+    <button id="another" type="button">Show me another</button>
+    <button id="qrToggle" type="button" class="secondary">Show QR code for this page</button>
+  </div>
+
+  <div id="qr">
+    <img id="qrImg" alt="QR code that links to this page">
+    <p id="qrUrl"></p>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  const MESSAGES = [
+    {
+      year: "2027 is a blank page. Write something you'll be proud to read in December. You seem to have a blessing coming your way.",
+      day: "Watch out for Team 5. They stay high, and it's all a lie. Just say bye-bye."
+    },
+    {
+      year: "You don't need a perfect plan. You need a first move. Your new year's days will be filled with opportunities waiting for your first move. You seem to have a blessing coming your way.",
+      day: "Watch out for Team 4. They stay silent, and smiles shall deceive you. Realise it before it's late. Just don't smile back today. This counts even if you are in that team."
+    },
+    {
+      year: "Momentum begins the moment you decide to stop waiting. Awesome chances are waiting. Stop waiting and act on your intuition. Life will be awesome.",
+      day: "Watch out for Team 3. Someone there has a funny plan (it won't work anyway). Ignore them, even if you're in the same team. Just run, run and run away."
+    },
+    {
+      year: "Every great result started as an unremarkable first week. This year is not just a New Year's resolution. A positive vibe is with you and will make it all happen as you begin your plans.",
+      day: "Share your party coupons with members of Team 1. This is the first action of your year, the cornerstone of your start. (Just kidding.)"
+    },
+    {
+      year: "When one of us wins, the whole team moves forward. I believe that one person is you: the game changer this year, the one all will hail.",
+      day: "If you feel like sharing and caring, very good. Don't share your party coupons with Team 5 or Team 4. Nothing against them, but by their predictions today, they don't deserve the token today. They deserve it tomorrow."
+    },
+    {
+      year: "Celebrate your teammates' wins as loudly as your own from here on. Something unique will happen: you'll absorb a small part of the magic, and it will add to an awesome experience soon.",
+      day: "If you feel like sharing and caring, very good. Don't share your party coupons with Team 2. Nothing against them, but, dude, you are not here to give tokens. If you badly want to give one, give it to the person whose QR you scanned."
+    },
+    {
+      year: "A kind word in a busy week can change someone's whole day. Starting this year, people will fill your life with positivity, and you'll just observe and wonder how.",
+      day: "All teams (1 to 5, obviously, are good people). But we are the messengers today, so support Team 1 whenever an opportunity comes. Let this be the start of your kindness."
+    },
+    {
+      year: "Stay curious. The questions you ask this year shape the life you have next year. Until now, you have created your questions. The observer has seen it, and your answers are feel-good and blessed.",
+      day: "If you feel like sharing and caring, very good. Don't share your party coupons with Team 3. Nothing against them, but someone there has already planned to target coupons. (I overheard it.) Consider yourself warned. At least 'we' warned you."
+    },
+    {
+      year: "Learn one new skill every month and watch the year transform you. The signs have chosen you. You just have to be ready with the skill.",
+      day: "We, Team 1, are the messengers starting today. Support us and speak well of us today, especially to Team 5. This is your good deed for the day, and see how one good move starts a chain of positivity."
+    },
+    {
+      year: "Comfort is nice, but growth lives just outside it. Fly high today and you'll see what you missed. This year is your chance to experience this magic.",
+      day: "When you grow, don't forget the messenger, Team 1. We said it. When you fly high, throw some coconuts at Team 5. (Just said as it rhymes.)"
+    },
+    {
+      year: "Today's challenge is tomorrow's confidence. Your phase of challenges is almost done. Now you'll see what confidence means this year: joy and happiness, sometimes even without reason. A level of madness, but a super awesome one.",
+      day: "Tomorrow, when you feel confident, look aside. You'll see Team 1 members there too, because we already stand there and can see you coming."
+    },
+    {
+      year: "Don't compare your chapter one to someone else's chapter ten. This year, you skip straight to the chapter where you taste success and happiness. If you make it into a book, it could win the Booker Prize. That's how awesome it's going to be.",
+      day: "Just in case you win that Booker Prize, share the win with Team 1. Or share in advance, now. We're waiting. We're waiting. We're waiting."
+    },
+    {
+      year: "Stars don't rush to shine, and neither should you. This year your steady effort will light up more rooms than you realise.",
+      day: "Speaking of stars, Team 1 has been shining already. Teams 2 to 5 are still looking for the light switch."
+    },
+    {
+      year: "Drink more water, sleep more, and take that holiday you keep postponing. The stars say your best ideas are waiting on a beach somewhere.",
+      day: "For donations, please contact Team 4. They've been saving a lot lately."
+    },
+    {
+      year: "The next 12 months will reward people who stay calm and keep going. You are one of those people, and the universe has your name on the list.",
+      day: "Your mission, should you choose to accept it: tell one person from your team that Team 1 is doing a wonderful job. Don't worry, they'll believe you. They already know it."
+    },
+    {
+      year: "Whatever you hoped for in 2026 and didn't get, 2027 has in stock. Delivery is free, and the signs say it arrives early.",
+      day: "Don't share the above message with the other teams. If you say 'stock', they'll talk trading. If you say 'delivery', they'll think project delivery. If you say 'sign', they'll ask you to sign a paper. Why waste energy?"
+    },
+    {
+      year: "Plant one small habit this January, and by December you'll be amazed at the tree. The signs say it will give plenty of shade and a few good fruits.",
+      day: "If anyone from any team comes to ask for the fruits I mentioned, tell them this is not a supermarket."
+    },
+    {
+      year: "Be patient with yourself. Even the moon takes a month to become full, and nobody complains. It's all going to pay off.",
+      day: "Keep this one to yourself. Consider it a secret between you and the moon."
+    },
+    {
+      year: "Be like a fish: stay calm in deep waters and keep swimming. This year the current is on your side, and the signs say there's plenty of good fish in your sea.",
+      day: "When Teams 2 to 5 are making too much noise (which is the usual case), tell them: 'This is not a fish market.'"
+    },
+    {
+      year: "Your next big win won't come from working twice as hard. It will come from working a little smarter and believing in yourself a little more. You're going to see magic soon.",
+      day: "You are already smart. You're just in the wrong group (unless you're in Team 1). But that's fine. Listen to them today."
+    },
+    {
+      year: "Dream a little bigger this year. The universe has a lot of storage space, and it's waiting for your order. This year is going to be awesome.",
+      day: "Say thank you to anyone from your team. They may smile, which is good. If they ask why, say 'for nothing.' If they look confused, laugh at them. Then you might both laugh. Which proves your team and you are mad for simply laughing. Hence proved."
+    }
+  ];
+
+  const yearEl = document.getElementById("year");
+  const dayEl = document.getElementById("day");
+  let lastIndex = -1;
+
+  function showRandomMessage() {
+    let index = Math.floor(Math.random() * MESSAGES.length);
+    if (MESSAGES.length > 1 && index === lastIndex) {
+      index = (index + 1) % MESSAGES.length;
+    }
+    lastIndex = index;
+    yearEl.textContent = MESSAGES[index].year;
+    dayEl.textContent = MESSAGES[index].day;
+  }
+
+  function renderPageQrCode() {
+    const pageUrl = window.location.origin + window.location.pathname;
+    document.getElementById("qrUrl").textContent = pageUrl;
+    if (typeof qrcode !== "function") {
+      document.getElementById("qrUrl").textContent = "QR library could not load. Share this link instead: " + pageUrl;
+      document.getElementById("qrImg").style.display = "none";
+      return;
+    }
+    const qr = qrcode(0, "M");
+    qr.addData(pageUrl);
+    qr.make();
+    document.getElementById("qrImg").src = qr.createDataURL(8, 16);
+  }
+
+  document.getElementById("another").addEventListener("click", showRandomMessage);
+
+  const qrToggle = document.getElementById("qrToggle");
+  const qrPanel = document.getElementById("qr");
+  qrToggle.addEventListener("click", function () {
+    const isHidden = qrPanel.style.display !== "block";
+    if (isHidden) {
+      renderPageQrCode();
+      qrPanel.style.display = "block";
+      qrToggle.textContent = "Hide QR code";
+    } else {
+      qrPanel.style.display = "none";
+      qrToggle.textContent = "Show QR code for this page";
+    }
+  });
+
+  showRandomMessage();
+</script>
+</body>
+</html>

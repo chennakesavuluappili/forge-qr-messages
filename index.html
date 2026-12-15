@@ -3,43 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Message for the Year</title>
+<title>Your Christmas &amp; New Year Message</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f4f6fa; color: #1a1f2b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; }
-  main { max-width: 640px; width: 100%; background: #ffffff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); box-sizing: border-box; }
-  h1 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #1e40af; margin: 0 0 12px; }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #4b5563; margin: 28px 0 8px; }
-  p { font-size: 18px; line-height: 1.55; margin: 0; }
-  .day { border-left: 4px solid #1e40af; padding-left: 16px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  button { font-size: 16px; padding: 12px 20px; border: 0; border-radius: 10px; background: #1e40af; color: #ffffff; cursor: pointer; }
-  button.secondary { background: #e5e7eb; color: #1a1f2b; }
-  button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-  #qr { display: none; margin-top: 24px; text-align: center; }
-  #qr img { width: 240px; height: 240px; }
-  #qr p { font-size: 14px; color: #4b5563; word-break: break-all; margin-top: 8px; }
+  :root {
+    --night: #07201a;
+    --pine: #0f4a3a;
+    --berry: #c81e3a;
+    --gold: #f7c95c;
+    --snow: #fff9ee;
+    --ink: #1b1b1b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(ellipse at top, #15603f 0%, var(--pine) 35%, var(--night) 100%);
+    color: var(--snow);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    overflow-x: hidden;
+  }
+
+  /* Falling snow */
+  .snow {
+    position: fixed;
+    top: -10px;
+    width: var(--size);
+    height: var(--size);
+    background: var(--snow);
+    border-radius: 50%;
+    opacity: var(--opacity);
+    left: var(--left);
+    animation: fall var(--duration) linear var(--delay) infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    0%   { transform: translate3d(0, 0, 0); }
+    50%  { transform: translate3d(20px, 50vh, 0); }
+    100% { transform: translate3d(-10px, 110vh, 0); }
+  }
+
+  /* Twinkling stars */
+  .star {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    left: var(--left);
+    top: var(--top);
+    animation: twinkle var(--duration) ease-in-out var(--delay) infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50%      { opacity: 1;    transform: scale(1.4); }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    width: 100%;
+    padding: 40px 36px 36px;
+    background: rgba(7, 32, 26, 0.72);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    box-shadow: 0 0 0 6px rgba(247, 201, 92, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    animation: card-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ribbon {
+    display: inline-block;
+    padding: 6px 18px;
+    margin-bottom: 18px;
+    background: var(--berry);
+    color: var(--snow);
+    border-radius: 999px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .divider {
+    display: block;
+    margin: 14px auto 22px;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: shimmer 3s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+
+  /* Each word fades in with a staggered delay */
+  .reveal span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: word-in 0.6s ease-out forwards;
+    animation-delay: var(--delay);
+  }
+
+  @keyframes word-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .year-text {
+    font-size: 24px;
+    line-height: 1.5;
+    margin: 0 0 26px;
+  }
+
+  .day-label {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 8px;
+  }
+
+  .day-text {
+    font-size: 19px;
+    line-height: 1.55;
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(200, 30, 58, 0.22);
+    border: 1px dashed rgba(247, 201, 92, 0.6);
+  }
+
+  footer {
+    margin-top: 26px;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+    color: rgba(255, 249, 238, 0.85);
+    letter-spacing: 0.06em;
+  }
+
+  /* Respect users who prefer less motion: keep the message, drop the animation */
+  @media (prefers-reduced-motion: reduce) {
+    .snow, .star, .ribbon, .divider, .card, .reveal span {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .snow { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 22px; }
+    .year-text { font-size: 20px; }
+    .day-text { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
-<main>
+
+<div id="sky" aria-hidden="true"></div>
+
+<main class="card" aria-live="polite">
+  <div class="ribbon">Merry Christmas &amp; Happy New Year</div>
   <h1>Your message for the year</h1>
-  <p id="year"></p>
+  <span class="divider"></span>
+  <p class="year-text reveal" id="year"></p>
 
-  <h2>Your message for the day</h2>
-  <p id="day" class="day"></p>
+  <p class="day-label">Your message for the day</p>
+  <p class="day-text reveal" id="day"></p>
 
-  <div class="actions">
-    <button id="another" type="button">Show me another</button>
-    <button id="qrToggle" type="button" class="secondary">Show QR code for this page</button>
-  </div>
-
-  <div id="qr">
-    <img id="qrImg" alt="QR code that links to this page">
-    <p id="qrUrl"></p>
-  </div>
+  <footer>Season's greetings from the team &#127881;</footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
   const MESSAGES = [
     {
@@ -128,51 +301,50 @@
     }
   ];
 
-  const yearEl = document.getElementById("year");
-  const dayEl = document.getElementById("day");
-  let lastIndex = -1;
+  // Build falling snow and twinkling stars once, behind the card.
+  const sky = document.getElementById("sky");
+  const SNOW_COUNT = 60;
+  const STAR_COUNT = 30;
+  const random = (min, max) => min + Math.random() * (max - min);
 
-  function showRandomMessage() {
-    let index = Math.floor(Math.random() * MESSAGES.length);
-    if (MESSAGES.length > 1 && index === lastIndex) {
-      index = (index + 1) % MESSAGES.length;
-    }
-    lastIndex = index;
-    yearEl.textContent = MESSAGES[index].year;
-    dayEl.textContent = MESSAGES[index].day;
+  for (let i = 0; i < SNOW_COUNT; i++) {
+    const flake = document.createElement("span");
+    flake.className = "snow";
+    flake.style.setProperty("--left", random(0, 100) + "vw");
+    flake.style.setProperty("--size", random(3, 9) + "px");
+    flake.style.setProperty("--opacity", random(0.5, 0.95).toFixed(2));
+    flake.style.setProperty("--duration", random(8, 18) + "s");
+    flake.style.setProperty("--delay", random(-18, 0) + "s");
+    sky.appendChild(flake);
   }
 
-  function renderPageQrCode() {
-    const pageUrl = window.location.origin + window.location.pathname;
-    document.getElementById("qrUrl").textContent = pageUrl;
-    if (typeof qrcode !== "function") {
-      document.getElementById("qrUrl").textContent = "QR library could not load. Share this link instead: " + pageUrl;
-      document.getElementById("qrImg").style.display = "none";
-      return;
-    }
-    const qr = qrcode(0, "M");
-    qr.addData(pageUrl);
-    qr.make();
-    document.getElementById("qrImg").src = qr.createDataURL(8, 16);
+  for (let i = 0; i < STAR_COUNT; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.setProperty("--left", random(0, 100) + "vw");
+    star.style.setProperty("--top", random(0, 100) + "vh");
+    star.style.setProperty("--duration", random(2, 5) + "s");
+    star.style.setProperty("--delay", random(0, 4) + "s");
+    sky.appendChild(star);
   }
 
-  document.getElementById("another").addEventListener("click", showRandomMessage);
+  // Split text into words so each word can fade in with its own delay.
+  function fillWithWords(element, text) {
+    element.textContent = "";
+    element.classList.add("reveal");
+    text.split(" ").forEach(function (word, index) {
+      const span = document.createElement("span");
+      span.textContent = word;
+      span.style.setProperty("--delay", (index * 0.06).toFixed(2) + "s");
+      element.appendChild(span);
+      element.appendChild(document.createTextNode(" "));
+    });
+  }
 
-  const qrToggle = document.getElementById("qrToggle");
-  const qrPanel = document.getElementById("qr");
-  qrToggle.addEventListener("click", function () {
-    const isHidden = qrPanel.style.display !== "block";
-    if (isHidden) {
-      renderPageQrCode();
-      qrPanel.style.display = "block";
-      qrToggle.textContent = "Hide QR code";
-    } else {
-      qrPanel.style.display = "none";
-      qrToggle.textContent = "Show QR code for this page";
-    }
-  });
-
-  showRandomMessage();
+  // One random message per visit. Each scan loads the page fresh, so each scan gets a new pick.
+  const chosen = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
+  fillWithWords(document.getElementById("year"), chosen.year);
+  fillWithWords(document.getElementById("day"), chosen.day);
 </script>
 </body>
 </html>
